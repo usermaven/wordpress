@@ -1,46 +1,59 @@
 === Usermaven ===
 Contributors: usermaven
 Donate link: https://usermaven.com/
-Tags: analytics, google analytics alternative, web analytics, stats, privacy, privacy friendly, privacy friendly analytics,
+Tags: marketing attribution, multi-touch attribution, analytics, woocommerce analytics, utm tracking
 Requires at least: 3.0.1
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: Massachusetts Institute of Technology (MIT) license
 License URI: https://opensource.org/licenses/MIT
 
-Usermaven's web analytics product is a Google Analytics alternative that provides a real-time view of your website traffic metrics. Cookie-free, hosted in EU, and fully compliant with GDPR, CCPA and PECR.
+The marketing attribution plugin for WordPress. See which ads and campaigns drive sales and revenue, and grow your business with powerful analytics.
 
 == Description ==
 
-Usermaven helps marketing and product teams turn more visitors into customers, get more people to use the product, and keep them coming back. No more guessing or relying on intuition – let data drive your success.
+Usermaven is a multi-touch marketing attribution platform that helps B2B SaaS companies, agencies and online stores cut wasted ad spend and scale the campaigns that bring in revenue.
 
-* Effortless, no-code event tracking: Unlike other tools, Usermaven eliminates dependence on developers for tracking key actions performed by users on your website or app, including comprehensive WooCommerce store analytics.
-* Analyze your marketing channels to increase ROI. See which traffic sources or campaigns are bringing in the most conversions and sales.
-* Track and compare the performance of your marketing campaigns with UTMs.
-* Track individual user behavior to understand their interests. See what they're paying attention to, and make informed decisions.
-* Get accurate stats with Adblocker bypassing and cookie-less tracking.
+The plugin connects your WordPress site to Usermaven in minutes, with no code. Every visitor is tracked from the first ad click to signup, purchase or closed deal, so you can see the true ROAS of each ad, campaign and channel.
 
-= WooCommerce Integration =
+= Key features =
 
-Usermaven automatically tracks all essential WooCommerce events to give you deep insights into your store's performance:
+* **Multi-touch attribution:** Compare first touch, last touch, linear, U-shaped, time decay and custom models to see how every channel contributes to revenue.
+* **Ad spend and ROAS:** Pull in spend from Google, Meta, LinkedIn and Microsoft Ads and see the return on every campaign, ad set and ad.
+* **Conversion sync:** Send conversions back to Google and Meta so ad platforms optimize for real customers, not clicks.
+* **No-code event tracking:** Page views, clicks and form submissions are captured automatically, with no developer time.
+* **UTM and campaign tracking:** Every UTM-tagged visit is tied to the conversions and revenue it leads to.
+* **Logged-in user identification:** Optionally link activity to known WordPress users and exclude roles such as Administrator from your data.
+* **Accurate data:** A white-label tracking domain recovers data that ad blockers would otherwise hide.
+* **Stats inside WordPress:** A dashboard widget shows key numbers in your WordPress admin.
 
-* Product Views: Track when customers view product pages
-* Cart Actions: Monitor add-to-cart, remove-from-cart, and cart updates
-* Checkout Process: Follow users through each step of your checkout funnel
-* Purchase Events: Capture successful purchases with complete order details
-* Product Categories: Understand which product categories drive the most interest
-* Revenue Analytics: Get detailed revenue reports and purchase patterns
+= WooCommerce attribution =
+
+Usermaven tracks every key WooCommerce event automatically, with zero configuration. Each order is tied to the ads, campaigns and channels that led to it, so you know which marketing drives sales.
+
+* **Product views:** See which campaigns bring shoppers to each product.
+* **Cart actions:** Track add-to-cart, remove-from-cart and cart updates.
+* **Checkout steps:** Follow shoppers through each step of checkout and spot where they drop off.
+* **Purchases:** Capture every order with full order details and value.
+* **Product categories:** See which categories attract the most interest from each channel.
+* **Revenue reports:** See store revenue and purchase patterns for every channel and campaign.
 
 = Why Usermaven? =
 
-Most firms try to use complex and expensive analytics platforms like Mixpanel or Amplitude but never get around to properly configuring them to get meaningful insights. You need a product analytics solution that's easy to setup and has ready-made templates to generate actionable insights for making data-backed growth decisions.
+Most analytics tools show traffic. Usermaven shows which marketing actually pays back. Teams compare eight attribution models side by side, connect ad spend from Google, Meta, LinkedIn and Microsoft Ads, and bring closed revenue in from HubSpot.
 
-That's why we built Usermaven, the new data scientist in your team. We are making product analytics affordable, easy to setup and simple to maintain.
+Attribution and analytics live in one platform, so the same data answers "which campaign brought this customer?" and "what did they do next?". Maven AI answers attribution questions in plain language.
 
-* Super Simple – Designed to be simple and intuitive in every way, without complexity or clutter to distract you. WooCommerce events are tracked automatically with zero configuration needed.
-* Privacy Compliance – We've designed Usermaven to comply with GDPR and CCPA regulations from day one.
-* System Security – We apply the latest security standards and take measures to ensure your data is safe with us.
+* **Built for marketing teams:** Clear reports that a marketer can read without an analyst, plus scheduled reports by email or Slack.
+* **Built for agencies:** Separate client workspaces and shareable dashboards.
+* **Privacy first:** Designed for GDPR and CCPA compliance, with IP anonymization and an optional cookie-less tracking mode.
+* **Secure by default:** Your data is protected by current security standards.
+
+= Get the most from attribution =
+
+Connect your ad accounts and HubSpot inside Usermaven to see ad spend, ROAS and closed revenue next to your WordPress data.
+
 == Installation ==
 
 = Automatic installation =
@@ -59,9 +72,33 @@ Please make sure you make a backup of your database before updating any version 
 
 == Frequently Asked Questions ==
 
-= Contact Us =
+= What does Usermaven do? =
 
-For more information, visit the [Usermaven website](https://usermaven.com/). And for answers to any particular question, [contact us](https://usermaven.com/contact).
+Usermaven is a multi-touch marketing attribution platform. It shows which ads, campaigns and channels bring in customers and revenue, so you can cut wasted ad spend and scale what works.
+
+= Do I need a Usermaven account? =
+
+Yes. The plugin sends your site's data to your Usermaven workspace, where all reports live. Create an account at [usermaven.com](https://usermaven.com/), then paste your API key into the plugin settings.
+
+= Which attribution models are included? =
+
+First touch, last touch, linear, U-shaped, time decay and custom models, eight in total. You can compare them side by side on the same data.
+
+= How is Usermaven different from Google Analytics? =
+
+Usermaven puts ad spend, ROAS and closed revenue next to every channel, and lets you compare several attribution models. It is built for marketers who need to prove which campaigns pay back.
+
+= Does it work with WooCommerce? =
+
+Yes. Product views, cart actions, checkout steps and purchases are tracked automatically, and each order is tied to the marketing that drove it.
+
+= Is Usermaven GDPR compliant? =
+
+Usermaven is designed for GDPR and CCPA compliance. IP addresses are anonymized before processing, and an optional cookie-less mode is available in the plugin settings.
+
+= Contact us =
+
+For more information, visit the [Usermaven website](https://usermaven.com/). For any other question, [contact us](https://usermaven.com/contact).
 
 == Screenshots ==
 
@@ -69,6 +106,11 @@ For more information, visit the [Usermaven website](https://usermaven.com/). And
 2. Usermaven WordPress Plugin Settings Page
 
 == Changelog ==
+
+= 1.2.9 - December 9, 2026 =
+* Updated plugin description, features and FAQ to reflect Usermaven's marketing attribution platform
+* Updated plugin tags and short description
+* Updated plugin banners and screenshots
 
 = 1.2.8 - October 1, 2026 =
 * Verified compatibility with WordPress 7.1
