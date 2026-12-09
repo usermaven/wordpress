@@ -106,7 +106,7 @@ For more information, visit the [Usermaven website](https://usermaven.com/). For
 2. See visitors, top channels and UTM traffic at a glance in one analytics dashboard.
 3. Find where visitors drop off on the way to signup or purchase with conversion funnels.
 4. Track signups, purchases and other key actions as events, with activity trends for each.
-5. Send scheduled reports to your team and clients by email.
+5. Send scheduled reports to your team and clients by email or Slack.
 
 == Changelog ==
 
