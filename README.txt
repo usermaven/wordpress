@@ -102,8 +102,11 @@ For more information, visit the [Usermaven website](https://usermaven.com/). For
 
 == Screenshots ==
 
-1. Usermaven Analytics Dashboard
-2. Usermaven WordPress Plugin Settings Page
+1. Compare attribution models side by side to see how each channel contributes to conversions and revenue.
+2. See visitors, top channels and UTM traffic at a glance in one analytics dashboard.
+3. Find where visitors drop off on the way to signup or purchase with conversion funnels.
+4. Track signups, purchases and other key actions as events, with activity trends for each.
+5. Send scheduled reports to your team and clients by email.
 
 == Changelog ==
 
