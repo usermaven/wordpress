@@ -1,32 +1,46 @@
 # Usermaven WordPress Plugin
 
 ## Description
-Usermaven helps marketing and product teams turn more visitors into customers, get more people to use the product, and keep them coming back. No more guessing or relying on intuition – let data drive your success.
+Usermaven is a multi-touch marketing attribution platform that helps B2B SaaS companies, agencies and online stores cut wasted ad spend and scale the campaigns that bring in revenue.
 
-- **Effortless, no-code event tracking**: Unlike other tools, Usermaven eliminates dependence on developers for tracking key actions performed by users on your website or app, including comprehensive WooCommerce store analytics.
-- **Analyze your marketing channels** to increase ROI. See which traffic sources or campaigns are bringing in the most conversions and sales.
-- **Track and compare** the performance of your marketing campaigns with UTMs.
-- **Track individual user behavior** to understand their interests and shopping patterns. See what they're paying attention to, and make informed decisions.
-- **Get accurate stats** with Adblocker bypassing and cookie-less tracking.
+The plugin connects your WordPress site to Usermaven in minutes, with no code. Every visitor is tracked from the first ad click to signup, purchase or closed deal, so you can see the true ROAS of each ad, campaign and channel.
 
-## WooCommerce Integration
-Usermaven automatically tracks all essential WooCommerce events to give you deep insights into your store's performance:
+## Key features
 
-- **Product Views**: Track when customers view product pages
-- **Cart Actions**: Monitor add-to-cart, remove-from-cart, and cart updates
-- **Checkout Process**: Follow users through each step of your checkout funnel
-- **Purchase Events**: Capture successful purchases with complete order details
-- **Product Categories**: Understand which product categories drive the most interest
-- **Revenue Analytics**: Get detailed revenue reports and purchase patterns
+- **Multi-touch attribution:** Compare first touch, last touch, linear, U-shaped, time decay and custom models to see how every channel contributes to revenue.
+- **Ad spend and ROAS:** Pull in spend from Google, Meta, LinkedIn and Microsoft Ads and see the return on every campaign, ad set and ad.
+- **Conversion sync:** Send conversions back to Google and Meta so ad platforms optimize for real customers, not clicks.
+- **No-code event tracking:** Page views, clicks and form submissions are captured automatically, with no developer time.
+- **UTM and campaign tracking:** Every UTM-tagged visit is tied to the conversions and revenue it leads to.
+- **Logged-in user identification:** Optionally link activity to known WordPress users and exclude roles such as Administrator from your data.
+- **Accurate data:** A white-label tracking domain recovers data that ad blockers would otherwise hide.
+- **Stats inside WordPress:** A dashboard widget shows key numbers in your WordPress admin.
+
+## WooCommerce attribution
+
+Usermaven tracks every key WooCommerce event automatically, with zero configuration. Each order is tied to the ads, campaigns and channels that led to it, so you know which marketing drives sales.
+
+- **Product views:** See which campaigns bring shoppers to each product.
+- **Cart actions:** Track add-to-cart, remove-from-cart and cart updates.
+- **Checkout steps:** Follow shoppers through each step of checkout and spot where they drop off.
+- **Purchases:** Capture every order with full order details and value.
+- **Product categories:** See which categories attract the most interest from each channel.
+- **Revenue reports:** See store revenue and purchase patterns for every channel and campaign.
 
 ## Why Usermaven?
-Most firms try to use complex and expensive analytics platforms like Mixpanel or Amplitude but never get around to properly configuring them to get meaningful insights. You need a product analytics solution that's easy to setup and has ready-made templates to generate actionable insights for making data-backed growth decisions.
 
-That's why we built Usermaven, the new data scientist in your team. We are making product analytics affordable, easy to setup and simple to maintain.
+Most analytics tools show traffic. Usermaven shows which marketing actually pays back. Teams compare eight attribution models side by side, connect ad spend from Google, Meta, LinkedIn and Microsoft Ads, and bring closed revenue in from HubSpot.
 
-- **Super Simple** – Designed to be simple and intuitive in every way, without complexity or clutter to distract you. WooCommerce events are tracked automatically with zero configuration needed.
-- **Privacy Compliance** – We've designed Usermaven to comply with GDPR and CCPA regulations from day one.
-- **System Security** – We apply the latest security standards and take measures to ensure your data is safe with us.
+Attribution and analytics live in one platform, so the same data answers "which campaign brought this customer?" and "what did they do next?". Maven AI answers attribution questions in plain language.
+
+- **Built for marketing teams:** Clear reports that a marketer can read without an analyst, plus scheduled reports by email or Slack.
+- **Built for agencies:** Separate client workspaces and shareable dashboards.
+- **Privacy first:** Designed for GDPR and CCPA compliance, with IP anonymization and an optional cookie-less tracking mode.
+- **Secure by default:** Your data is protected by current security standards.
+
+## Get the most from attribution
+
+Connect your ad accounts and HubSpot inside Usermaven to see ad spend, ROAS and closed revenue next to your WordPress data.
 
 ## Installation
 Automatic installation is the easiest option as WordPress handles the file transfers itself and you don't need to leave your web browser. To do an automatic install of Usermaven, log in to your WordPress dashboard, navigate to the Plugins menu and click "Add New". In the search field type "Usermaven" and click Search Plugins. Once you have found the plugin you can view details about it such as the point release, rating and description. Most importantly of course, you can install it by simply clicking "Install Now".
