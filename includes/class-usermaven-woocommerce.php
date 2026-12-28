@@ -45,6 +45,8 @@ class Usermaven_WooCommerce {
         // add_action('woocommerce_before_checkout_form', array($this, 'track_initiate_checkout'), 10); // Removed this because it was not triggering for custom checkout pages
         add_action('wp', array($this, 'maybe_track_checkout_init'));
         // add_action('woocommerce_checkout_order_processed', array($this, 'track_order_submission'), 10, 3); // Removed this because it was not triggering for custom checkout pages
+        add_action('woocommerce_checkout_create_order', array($this, 'remember_checkout_identity'));
+        add_action('woocommerce_store_api_checkout_update_order_from_request', array($this, 'remember_checkout_identity'));
         add_action('woocommerce_new_order', array($this, 'track_order_submission'), 10, 1);
     
         // Order Status and Completion
@@ -767,7 +769,7 @@ class Usermaven_WooCommerce {
                 'timestamp' => (string) current_time('mysql')
         );
 
-        $this->send_event('order_status_changed', $event_attributes);
+        $this->send_order_event('order_status_changed', $event_attributes, $order);
     }
 
     /**
@@ -1066,7 +1068,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_submitted', $event_attributes);
+        $this->send_order_event('order_submitted', $event_attributes, $order);
 
         // Mark this order as tracked
         update_post_meta($order_id, '_usermaven_order_tracked', true);
@@ -1126,7 +1128,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_completed', $event_attributes);
+        $this->send_order_event('order_completed', $event_attributes, $order);
     }
 
     /**
@@ -1213,7 +1215,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_failed', $event_attributes);
+        $this->send_order_event('order_failed', $event_attributes, $order);
     }
 
 
@@ -1253,7 +1255,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_in_processing', $event_attributes);
+        $this->send_order_event('order_in_processing', $event_attributes, $order);
     }
 
 
@@ -1294,7 +1296,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_pending', $event_attributes);
+        $this->send_order_event('order_pending', $event_attributes, $order);
     }
 
     /**
@@ -1335,7 +1337,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_on_hold', $event_attributes);
+        $this->send_order_event('order_on_hold', $event_attributes, $order);
     }
 
 
@@ -1380,7 +1382,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_draft', $event_attributes);
+        $this->send_order_event('order_draft', $event_attributes, $order);
     }
 
 
@@ -1424,7 +1426,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_cancelled', $event_attributes);
+        $this->send_order_event('order_cancelled', $event_attributes, $order);
     }
 
     /**
@@ -1451,7 +1453,7 @@ class Usermaven_WooCommerce {
             'timestamp' => (string) current_time('mysql')
         );
 
-        $this->send_event('order_thankyou_page_viewed', $event_attributes);    
+        $this->send_order_event('order_thankyou_page_viewed', $event_attributes, $order);
     }
 
     /**
@@ -1570,7 +1572,7 @@ class Usermaven_WooCommerce {
             )
         );
 
-        $this->send_event('order_refunded', $event_attributes);
+        $this->send_order_event('order_refunded', $event_attributes, $order);
     }
 
     /**
@@ -1933,6 +1935,66 @@ class Usermaven_WooCommerce {
         ));
 
         $this->send_event('moved_wishlist_item', $event_attributes);
+    }
+
+    /**
+     * Only checkout knows the shopper's browser. WooCommerce saves this
+     * private metadata with the order in both classic checkout and Blocks.
+     */
+    public function remember_checkout_identity($order) {
+        $customer_id = (int) $order->get_customer_id();
+        if (get_option('usermaven_cookie_less_tracking') || get_current_user_id() !== $customer_id) {
+            return;
+        }
+
+        $cookie = $_COOKIE['__eventn_id_' . $this->api_key] ?? $_COOKIE['usermaven_id_' . $this->api_key] ?? '';
+        if (!is_string($cookie) || $cookie === '' || strlen($cookie) > 255) {
+            return;
+        }
+
+        $order->update_meta_data('_usermaven_checkout_identity', array(
+            'customer_id' => $customer_id,
+            'anonymous_id' => sanitize_text_field(wp_unslash($cookie)),
+        ));
+    }
+
+    /**
+     * Status updates can run as a shop manager or an unauthenticated webhook.
+     * Never use the current WordPress profile or request cookies here.
+     */
+    private function send_order_event($event_type, $event_attributes, $order) {
+        $customer_id = (int) $order->get_customer_id();
+        $customer = $customer_id ? get_userdata($customer_id) : false;
+        $identity = $order->get_meta('_usermaven_checkout_identity', true);
+        $anonymous_id = '';
+        if (
+            !get_option('usermaven_cookie_less_tracking')
+            && is_array($identity)
+            && ($identity['customer_id'] ?? null) === $customer_id
+            && is_string($identity['anonymous_id'] ?? null)
+        ) {
+            $anonymous_id = $identity['anonymous_id'];
+        }
+
+        // Without an explicit identity, ingestion falls back to the sender's
+        // IP and user agent. Keep older guest orders isolated from each other.
+        if (!$customer_id && !$anonymous_id) {
+            $anonymous_id = 'wc_order_' . wp_hash($this->api_key . ':' . $order->get_id());
+        }
+
+        $user_data = array(
+            'id' => $customer_id ? (string) $customer_id : '',
+            'anonymous_id' => $anonymous_id,
+            'email' => $order->get_billing_email() ?: ($customer ? $customer->user_email : ''),
+            'first_name' => $order->get_billing_first_name() ?: ($customer ? $customer->first_name : ''),
+            'last_name' => $order->get_billing_last_name() ?: ($customer ? $customer->last_name : ''),
+        );
+        if ($customer) {
+            $user_data['created_at'] = $customer->user_registered;
+            $user_data['custom'] = array('role' => $customer->roles[0] ?? '');
+        }
+
+        $this->api->send_event($event_type, $user_data, $event_attributes, $this->get_company_data());
     }
 
     private function send_event($event_type, $event_attributes = array()) {
