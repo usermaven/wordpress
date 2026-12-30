@@ -3,7 +3,7 @@ Contributors: usermaven
 Donate link: https://usermaven.com/
 Tags: marketing attribution, multi-touch attribution, analytics, woocommerce analytics, utm tracking
 Requires at least: 3.0.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
 Stable tag: 1.2.10
 License: Massachusetts Institute of Technology (MIT) license
