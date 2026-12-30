@@ -3,9 +3,9 @@ Contributors: usermaven
 Donate link: https://usermaven.com/
 Tags: marketing attribution, multi-touch attribution, analytics, woocommerce analytics, utm tracking
 Requires at least: 3.0.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: Massachusetts Institute of Technology (MIT) license
 License URI: https://opensource.org/licenses/MIT
 
@@ -109,6 +109,9 @@ For more information, visit the [Usermaven website](https://usermaven.com/). For
 5. Send scheduled reports to your team and clients by email or Slack.
 
 == Changelog ==
+
+= 1.2.10 - December 30, 2026 =
+* Fixed WooCommerce order tracking so manual payment updates use the customer’s billing email instead of the shop administrator’s email.
 
 = 1.2.9 - December 9, 2026 =
 * Updated plugin description, features and FAQ to reflect Usermaven's marketing attribution platform
